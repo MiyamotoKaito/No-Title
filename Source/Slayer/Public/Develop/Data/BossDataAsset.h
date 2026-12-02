@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "BossAttributeInitData.h"
+#include "Develop/AbilitySystem/BossAbilityEntry.h"
 #include "Develop/Character/BossCharacterBase.h"
 #include "Engine/DataAsset.h"
 #include "BossDataAsset.generated.h"
@@ -20,4 +21,6 @@ public:
 	TSoftClassPtr<ABossCharacterBase> BossCharacterBase;
 	UPROPERTY(EditDefaultsOnly, Category = "0_Slayer|Stats")
 	FBossAttributeInitData BossAttributeInitData;
+	UPROPERTY(EditDefaultsOnly, Category = "0_Slayer|Abilities")
+	TArray<FBossAbilityEntry> BossAbilityEntries;
 };
