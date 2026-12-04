@@ -19,18 +19,25 @@ UAbilitySystemComponent* ABossCharacterBase::GetAbilitySystemComponent() const
 	return AbilitySystemComponent == nullptr ? nullptr : AbilitySystemComponent;
 }
 
-void ABossCharacterBase::SetBossData(const FBossAttributeInitData& InBossData, int32 InLevel)
+void ABossCharacterBase::SetBossData(UBossDataAsset* InBossData, int32 InLevel)
 {
-	BossInitData = InBossData;
+	BossData = InBossData;
 	CharacterLevel = InLevel;
 }
 
 void ABossCharacterBase::PossessedBy(AController* EventController)
 {
 	Super::PossessedBy(EventController);
-	
+
 	AbilitySystemComponent->InitAbilityActorInfo(this, this);
+
+	// AI→プレイヤーのように続けてPossessされても、初期化は1回だけ
+	if (bInitialized)
+		return;
+	bInitialized = true;
+
 	InitAttributes();
+	GiveAbilities();
 }
 
 void ABossCharacterBase::OnRep_PlayerState()
@@ -42,10 +49,12 @@ void ABossCharacterBase::OnRep_PlayerState()
 void ABossCharacterBase::InitAttributes() const
 {
 	auto ASC = GetAbilitySystemComponent();
-	if (ASC == nullptr)
+	if (ASC == nullptr || BossData == nullptr)
 	{
 		return;
 	}
+	const FBossAttributeInitData& BossInitData = BossData->BossAttributeInitData;
+
 	// HP
 	ASC->SetNumericAttributeBase(UBaseAttributeSet::GetMaxHealthAttribute(),          
 		BossInitData.Health.GetValueAtLevel(CharacterLevel));
@@ -75,4 +84,23 @@ void ABossCharacterBase::InitAttributes() const
 		BossInitData.Ultimate.GetValueAtLevel(CharacterLevel));
 	ASC->SetNumericAttributeBase(UBaseAttributeSet::GetUltimateAttribute(),
 		0.0f);
+}
+
+void ABossCharacterBase::GiveAbilities() const
+{
+	if (AbilitySystemComponent == nullptr || BossData == nullptr || !HasAuthority())
+		return;
+
+	for (auto& E : BossData->BossAbilityEntries)
+	{
+		if (E.Ability == nullptr)
+			continue;
+		
+		FGameplayAbilitySpec Spec(E.Ability, CharacterLevel);
+		
+		if (E.Tag.IsValid())
+			Spec.GetDynamicSpecSourceTags().AddTag(E.Tag);
+		
+		AbilitySystemComponent->GiveAbility(Spec);
+	}
 }

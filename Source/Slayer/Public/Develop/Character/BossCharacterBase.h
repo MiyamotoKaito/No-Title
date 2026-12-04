@@ -5,9 +5,10 @@
 #include "CoreMinimal.h"
 #include "AbilitySystemInterface.h"
 #include "Develop/AbilitySystem/BaseAttributeSet.h"
-#include "Develop/Data/BossAttributeInitData.h"
 #include "GameFramework/Character.h"
 #include "BossCharacterBase.generated.h"
+
+class UBossDataAsset;
 
 /**
  * 
@@ -30,10 +31,10 @@ public:
 	/**
 	 * Bossのパラメータを設定
 	 * スポーン直後(FinishingSpwaningの前)にGameModeから呼ぶ
-	 * @param InBossData Attributeなどの値
+	 * @param InBossData ボスのデータアセット（Attributeの初期値・アビリティ一覧）
 	 * @param InLevel レベル
 	 */
-	void SetBossData(const FBossAttributeInitData& InBossData, int32 InLevel);
+	void SetBossData(UBossDataAsset* InBossData, int32 InLevel);
 protected:
 	// =====変数=====
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "0_Slayer|Abilities")
@@ -41,13 +42,20 @@ protected:
 	
 	UPROPERTY()
 	TObjectPtr<UBaseAttributeSet> BaseAttributeSet;
+	// SetBossDataで受け取ったボスのデータ
 	UPROPERTY(Transient)
-	FBossAttributeInitData BossInitData;
+	TObjectPtr<UBossDataAsset> BossData;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "0_Slayer|Data")
 	int32 CharacterLevel = 1;
+
+	// Attributeの初期化とアビリティの付与を済ませたか（2回目のPossessで重複させないため）
+	bool bInitialized = false;
 	// =====関数=====
 	virtual void PossessedBy(AController* EventController) override;
 	virtual void OnRep_PlayerState() override;
 	void InitAttributes() const;
+private:
+	// =====関数=====
+	void GiveAbilities() const;
 };
