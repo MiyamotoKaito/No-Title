@@ -23,4 +23,8 @@ public:
 	FBossAttributeInitData BossAttributeInitData;
 	UPROPERTY(EditDefaultsOnly, Category = "0_Slayer|Abilities")
 	TArray<FBossAbilityEntry> BossAbilityEntries;
+	UPROPERTY(EditDefaultsOnly, Category = "0_Slayer|Animation")
+	TArray<UAnimMontage> AnimationMontage;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "0_Slayer|Level")
+	TSoftObjectPtr<UWorld> BattleWorld;
 };
