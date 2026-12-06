@@ -12,7 +12,6 @@
 UENUM(BlueprintType)
 enum class EBattlePhase : uint8
 {
-	None,
 	Intro,    // 戦闘開始の演出（操作不可）
 	Battle,   // ボス戦本体
 	BossDown, // 撃破演出（操作不可）
