@@ -12,7 +12,7 @@
 /**
  *  ボスのデータをまとめたアセットデータクラス。
  */
-UCLASS()
+UCLASS(BlueprintType)
 class SLAYER_API UBossDataAsset : public UPrimaryDataAsset
 {
 	GENERATED_BODY()
@@ -24,7 +24,7 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category = "0_Slayer|Abilities")
 	TArray<FBossAbilityEntry> BossAbilityEntries;
 	UPROPERTY(EditDefaultsOnly, Category = "0_Slayer|Animation")
-	TArray<UAnimMontage> AnimationMontage;
+	TArray<UAnimMontage*> AnimationMontage;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "0_Slayer|Level")
 	TSoftObjectPtr<UWorld> BattleWorld;
 };
