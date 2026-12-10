@@ -124,7 +124,7 @@ void ABossCharacterBase::ConnectActions(UInputComponent* InputComponent) const
 	const APlayerController* PlayerController = Cast<APlayerController>(GetController());
 	if (UEnhancedInputLocalPlayerSubsystem* Subsystem = 
 		ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>
-		(PlayerController()->GetLocalPlayer()))
+		(PlayerController->GetLocalPlayer()))
 	{
 		Subsystem->AddMappingContext(InputMap, 1);
 	}
