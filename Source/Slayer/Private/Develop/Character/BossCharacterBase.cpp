@@ -3,6 +3,9 @@
 
 #include "Develop/Character/BossCharacterBase.h"
 #include "AbilitySystemComponent.h"
+#include "AudioMixerBlueprintLibrary.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
 #include "Develop/Data/BossDataAsset.h"
 
 ABossCharacterBase::ABossCharacterBase()
@@ -44,6 +47,12 @@ void ABossCharacterBase::OnRep_PlayerState()
 {
 	Super::OnRep_PlayerState();
 	AbilitySystemComponent->InitAbilityActorInfo(this, this);
+}
+
+void ABossCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+	ConnectActions(PlayerInputComponent);
 }
 
 void ABossCharacterBase::InitAttributes() const
@@ -103,4 +112,22 @@ void ABossCharacterBase::GiveAbilities() const
 		
 		AbilitySystemComponent->GiveAbility(Spec);
 	}
+}
+
+void ABossCharacterBase::ConnectActions(UInputComponent* InputComponent) const
+{
+	if (!HasAuthority() || !InputMap)
+	{
+		return;
+	}
+	
+	const APlayerController* PlayerController = Cast<APlayerController>(GetController());
+	if (UEnhancedInputLocalPlayerSubsystem* Subsystem = 
+		ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>
+		(PlayerController()->GetLocalPlayer()))
+	{
+		Subsystem->AddMappingContext(InputMap, 1);
+	}
+	
+	const UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(InputComponent);
 }
