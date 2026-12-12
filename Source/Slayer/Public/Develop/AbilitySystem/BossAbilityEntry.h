@@ -19,9 +19,12 @@ struct SLAYER_API FBossAbilityEntry
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "0_Slayer|Abilities")
 	TSubclassOf<UGameplayAbility> Ability;
 	
+	// 入力とアビリティを紐づけるInputTag。付与時にSpecの動的タグに入る
+	// （保存済みのDataAssetの設定が消えないよう、変数名はTagのまま）
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "0_Slayer|Abilities", meta = (Categories = "Input"))
 	FGameplayTag Tag;
-	
+
+	// プレイヤー操作時のみ使用。AIはInputTagで直接発動するので無視する
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "0_Slayer|Input")
 	TObjectPtr<UInputAction> InputAction;
 };
