@@ -38,12 +38,9 @@ void UComboAbility::ActivateAbility(const FGameplayAbilitySpecHandle Handle, con
 			);
 	
 	MontageTask->OnBlendOut.AddDynamic(this, &UComboAbility::OnMontageFinished);
-	MontageTask->OnCompleted.AddDynamic(this, &UComboAbility::OnMontageFinished);
 	MontageTask->OnInterrupted.AddDynamic(this, &UComboAbility::OnMontageCancelled);
 	MontageTask->OnCancelled.AddDynamic(this, &UComboAbility::OnMontageCancelled);
 	MontageTask->ReadyForActivation();
-	
-	
 }
 
 void UComboAbility::EndAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo,
@@ -57,10 +54,6 @@ void UComboAbility::WaitNextInput()
 }
 
 void UComboAbility::ResetComboState()
-{
-}
-
-void UComboAbility::OnMontageEnded()
 {
 }
 
@@ -82,8 +75,10 @@ void UComboAbility::OnInputPressed(float WaitTime)
 
 void UComboAbility::OnMontageFinished()
 {
+	EndAbility(CurrentSpecHandle, CurrentActorInfo, CurrentActivationInfo, true, false);
 }
 
 void UComboAbility::OnMontageCancelled()
 {
+	EndAbility(CurrentSpecHandle, CurrentActorInfo, CurrentActivationInfo, true, true);
 }

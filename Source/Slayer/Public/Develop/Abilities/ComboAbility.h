@@ -46,8 +46,6 @@ private:
 	bool bIsComboWindowQueueActive = false;
 	
 	UFUNCTION()
-	void OnMontageEnded();
-	UFUNCTION()
 	void OnHit(FGameplayEventData Payload);
 	UFUNCTION()
 	void OnWindowBegin(FGameplayEventData Payload);
