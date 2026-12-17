@@ -41,6 +41,7 @@ void UDashAbility::ActivateAbility(const FGameplayAbilitySpecHandle Handle, cons
 	if (!Task)
 	{
 		EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
+		return;
 	}
 	Task->OnFinish.AddDynamic(this, &UDashAbility::OnDashFinished);
 	Task->ReadyForActivation();

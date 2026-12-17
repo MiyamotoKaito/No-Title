@@ -20,10 +20,12 @@ void UComboAbility::ActivateAbility(const FGameplayAbilitySpecHandle Handle, con
 	if (!ComboAnimMontage || WindowNames.IsEmpty())
 	{
 		EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
+		return;
 	}
 	if (!CommitAbility(Handle, ActorInfo, ActivationInfo))
 	{
 		EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
+		return;
 	}
 	
 	UAbilityTask_PlayMontageAndWait* MontageTask = 
