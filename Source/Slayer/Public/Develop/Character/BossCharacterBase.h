@@ -41,7 +41,7 @@ public:
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 protected:
 	// =====変数=====
-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "0_Slayer|Abilities")
+	UPROPERTY(VisibleAnywhere, Category = "0_Slayer|Abilities")
 	TObjectPtr<UBossAbilitySystemComponent> AbilitySystemComponent;
 
 	UPROPERTY()
