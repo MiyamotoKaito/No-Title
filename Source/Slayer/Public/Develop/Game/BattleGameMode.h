@@ -20,7 +20,7 @@ public:
 	TObjectPtr<UBossDataAsset> BattleDataAsset;
 	
 	UFUNCTION()
-	void SetPhase(EBattlePhase Entry);
+	void SetPhase(EBattlePhase NewPhase);
 private:
 	UFUNCTION()
 	void Intro();
